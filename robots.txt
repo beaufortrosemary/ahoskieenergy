@@ -1,3 +1,4 @@
+# All crawlers, including AI search crawlers, may read the public site.
 User-agent: *
 Allow: /
 Disallow: /thanks.html

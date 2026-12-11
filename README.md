@@ -1,6 +1,6 @@
 # Ahoskie Energy website
 
-Static site for ahoskieenergy.com. It is a sister site to bethuneenergy.com and is built, hosted, and edited exactly the same way: Netlify hosts the site and deploys it automatically from this GitHub repository, the contact form uses Netlify Forms, and the newsroom is data driven. News entries live in `news/news.json`, PDFs live in `downloads/press/`, and `js/news.js` renders the list on the home page and on `news.html`. Editors update the newsroom through Pages CMS (pagescms.org), a friendly editing layer on top of this repository. There is no build step; the repository is served as-is.
+Static site for ahoskieenergy.com. It is a sister site to bethuneenergy.com and is built, hosted, and edited exactly the same way: Netlify hosts the site and deploys it automatically from this GitHub repository, the contact form uses Netlify Forms, and the newsroom is data driven. News entries live in `news/news.json`, PDFs live in `downloads/press/`, and `js/news.js` renders the list on the home page and on `news.html`. Editors update the newsroom through Pages CMS (pagescms.org), a friendly editing layer on top of this repository. A small build step (`scripts/build.js`, run by Netlify from `netlify.toml`, no dependencies) also writes the news list into the HTML, adds FAQ structured data and regenerates `sitemap.xml`, so search engines and AI crawlers that do not run JavaScript can read everything.
 
 ## Site map
 
@@ -32,7 +32,7 @@ Static site for ahoskieenergy.com. It is a sister site to bethuneenergy.com and 
    - This repository is `beaufortrosemary/ahoskieenergy`. Merge the site into the `main` branch.
 2. Create the Netlify site and connect the repository.
    - In Netlify (team `nicolas-pratt`), the project is named `ahoskie-energy`. Open it, go to Site configuration, then Build & deploy, then Continuous deployment, and link the `beaufortrosemary/ahoskieenergy` GitHub repository with `main` as the production branch.
-   - Leave the build command empty and set the publish directory to the repository root (`/`). The site is served as-is, so there is no build step.
+   - The build command and publish directory come from `netlify.toml` (`node scripts/build.js`, publishing the repository root), so leave them empty in the Netlify UI.
    - Under Forms, make sure form detection is enabled so the contact form on `contact.html` is picked up (it is already on for this project). Add a notification email under Forms, then Form notifications, so submissions reach the project team.
    - Under Domain management, add `ahoskieenergy.com` and `www.ahoskieenergy.com` as custom domains and point the domain's DNS at Netlify (either Netlify DNS or an A/ALIAS record plus a `www` CNAME, as Netlify instructs). Netlify provisions HTTPS automatically. From then on, every push to `main` deploys automatically, usually within a minute or two.
 3. Connect the repository to Pages CMS.
